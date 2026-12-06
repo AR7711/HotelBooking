@@ -6,5 +6,7 @@ namespace HotelBooking.Services
     {
         Task<bool> IsEmailExistsAsync(string email);
         Task<User> RegisterAsync(string email, string password);
+        Task<User?> LoginAsync(string email, string password);
+        string CreateToken(User user);
     }
 }
