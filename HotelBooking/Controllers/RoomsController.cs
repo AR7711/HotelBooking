@@ -52,6 +52,7 @@ namespace HotelBooking.Controllers
             return Ok(await _roomService.CreateAsync(room));
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(int id, CreateRoomDto dto)
         {
@@ -75,6 +76,7 @@ namespace HotelBooking.Controllers
             return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> Delete(int id)
         {
