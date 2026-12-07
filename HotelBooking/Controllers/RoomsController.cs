@@ -2,6 +2,7 @@
 using HotelBooking.Models;
 using HotelBooking.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace HotelBooking.Controllers
 {
@@ -32,7 +33,7 @@ namespace HotelBooking.Controllers
             }
             return Ok(result);
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create(CreateRoomDto dto)
         {
